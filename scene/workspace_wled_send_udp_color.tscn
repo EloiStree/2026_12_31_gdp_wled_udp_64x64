@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://t3j886dpoalm" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_emit_subview_as_texture.gd" id="2_ku5s5"]
 [ext_resource type="Script" uid="uid://bgvwinns3ijlr" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_quick_local_rotation.gd" id="3_awddr"]
 [ext_resource type="Script" uid="uid://nghwh4idm563" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_send_http_brighness_request.gd" id="4_76cns"]
+[ext_resource type="Script" uid="uid://dsfdljukawgj4" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_texture_as_hub_75_half.gd" id="5_ap6sd"]
 
 [sub_resource type="Environment" id="Environment_ku5s5"]
 background_mode = 1
@@ -108,6 +109,12 @@ metadata/_edit_use_anchors_ = true
 [node name="CheckButton" type="CheckButton" parent="CanvasLayer/Panel FPS Control/HBoxContainer" unique_id=1761149871]
 layout_mode = 2
 
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=523549933]
+offset_left = 482.0
+offset_top = 19.0
+offset_right = 915.0
+offset_bottom = 335.0
+
 [node name="WledSendUdpToDisplay" type="Node" parent="." unique_id=1589334661]
 script = ExtResource("1_b1o1g")
 metadata/_custom_type_script = "uid://58buf3obhrtb"
@@ -119,6 +126,10 @@ script = ExtResource("4_76cns")
 script = ExtResource("2_ku5s5")
 _linked_subview = NodePath("../SubViewport")
 metadata/_custom_type_script = "uid://t3j886dpoalm"
+
+[node name="WledTextureAsHub75Half" type="Node" parent="WledEmitSubviewAsTexture" unique_id=1921889589]
+script = ExtResource("5_ap6sd")
+metadata/_custom_type_script = "uid://dsfdljukawgj4"
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1326876548]
 size = Vector2i(64, 64)
@@ -150,4 +161,6 @@ transform = Transform3D(0.9516189, 0.09951878, -0.29071882, 0, 0.94610184, 0.323
 [connection signal="on_byte_sent_to_target_as_string" from="WledSendUdpToDisplay" to="CanvasLayer/Label Sent" method="set_text"]
 [connection signal="on_byte_sent_to_target_total_as_string" from="WledSendUdpToDisplay" to="CanvasLayer/Label Total Sent" method="set_text"]
 [connection signal="on_emitted_texture_from_subview" from="WledEmitSubviewAsTexture" to="WledSendUdpToDisplay" method="send_texture_to_1d_color_array"]
-[connection signal="on_emitted_texture_from_subview" from="WledEmitSubviewAsTexture" to="CanvasLayer/TextureRect" method="set_texture"]
+[connection signal="on_emitted_texture_from_subview" from="WledEmitSubviewAsTexture" to="WledEmitSubviewAsTexture/WledTextureAsHub75Half" method="push_in_texture"]
+[connection signal="on_texture_received" from="WledEmitSubviewAsTexture/WledTextureAsHub75Half" to="CanvasLayer/TextureRect" method="set_texture"]
+[connection signal="on_texture_with_grid_updated" from="WledEmitSubviewAsTexture/WledTextureAsHub75Half" to="CanvasLayer/TextureRect2" method="set_texture"]
