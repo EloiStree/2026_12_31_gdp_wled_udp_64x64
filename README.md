@@ -4,8 +4,8 @@
 
 See: [What a HUB75 Display](https://github.com/EloiStree/2026_03_23_doc_micro_bit_sensor/issues/533)
 
-<img width="782" height="435" alt="image" src="https://github.com/user-attachments/assets/9d809d26-5bdb-4407-a4bb-ebe5ca3d6940" />
-<img width="786" height="592" alt="image" src="https://github.com/user-attachments/assets/776a69b3-ced5-4e5e-88d1-1488003e7d5a" />
+<img width="786" height="592" alt="image" src="https://github.com/user-attachments/assets/96344cab-6da5-45d6-8a5a-22343428517d" />
+
 
 This tool allows you to send color array to the WLED display with UDP for your to have fun creating game to learn code.
 
