@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://b0qvr8em8mqdp" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_frame_rate_tick.gd" id="1_0031p"]
 [ext_resource type="Script" uid="uid://58buf3obhrtb" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_send_udp_to_display.gd" id="1_b1o1g"]
 [ext_resource type="Script" uid="uid://t3j886dpoalm" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_emit_subview_as_texture.gd" id="2_ku5s5"]
+[ext_resource type="Script" uid="uid://c1tawpc7s1vvs" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_sent_byte_in_human_format.gd" id="3_afgi0"]
 [ext_resource type="Script" uid="uid://bgvwinns3ijlr" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_quick_local_rotation.gd" id="3_awddr"]
 [ext_resource type="Script" uid="uid://nghwh4idm563" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_send_http_brighness_request.gd" id="4_76cns"]
 [ext_resource type="Script" uid="uid://dsfdljukawgj4" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_texture_as_hub_75_half.gd" id="5_ap6sd"]
+[ext_resource type="Script" uid="uid://o6n348j1aojk" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_change_camera_back_ground_color.gd" id="6_rxiki"]
+[ext_resource type="Script" uid="uid://bkd88spno8hyq" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_set_mesh_instance_texture.gd" id="8_afgi0"]
 
 [sub_resource type="Environment" id="Environment_ku5s5"]
 background_mode = 1
@@ -13,6 +16,22 @@ background_color = Color(0, 1, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_awddr"]
 size = Vector3(1, 1.081543, 1)
+
+[sub_resource type="Environment" id="Environment_i8a10"]
+background_mode = 1
+background_color = Color(0.1484375, 0.1484375, 0.1484375, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i8a10"]
+albedo_color = Color(0.1640625, 0.1640625, 0.1640625, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_afgi0"]
+size = Vector3(1, 1, 0.09008789)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lb6hb"]
+shading_mode = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_k3se7"]
+material = SubResource("StandardMaterial3D_lb6hb")
 
 [node name="WorkspaceWledSendUdpColor" type="Node3D" unique_id=1079833231]
 
@@ -50,6 +69,8 @@ offset_left = 833.0
 offset_top = 28.0
 offset_right = 1131.0
 offset_bottom = 635.0
+scale = Vector2(1.0012239, 1)
+pivot_offset = Vector2(-1648, 349)
 
 [node name="Label Sent" type="Label" parent="CanvasLayer" unique_id=752333665]
 offset_left = 45.0
@@ -62,6 +83,12 @@ offset_left = 281.0
 offset_top = 528.0
 offset_right = 461.0
 offset_bottom = 606.0
+
+[node name="Label Total Sent Readable" type="Label" parent="CanvasLayer" unique_id=1442972385]
+offset_left = 506.0
+offset_top = 462.0
+offset_right = 686.0
+offset_bottom = 540.0
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=972124026]
 anchors_preset = -1
@@ -119,6 +146,9 @@ offset_bottom = 335.0
 script = ExtResource("1_b1o1g")
 metadata/_custom_type_script = "uid://58buf3obhrtb"
 
+[node name="WledSentByteInHumanFormat" type="Node" parent="WledSendUdpToDisplay" unique_id=1768176501]
+script = ExtResource("3_afgi0")
+
 [node name="WledSendHttpBrightnessRequest" type="Node" parent="." unique_id=730463010]
 script = ExtResource("4_76cns")
 
@@ -138,6 +168,11 @@ render_target_update_mode = 4
 [node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=757041440]
 environment = SubResource("Environment_ku5s5")
 
+[node name="WledChangeCameraBackGroundColor" type="Node" parent="SubViewport/Camera3D" unique_id=1997234777 node_paths=PackedStringArray("_camera_to_affect")]
+script = ExtResource("6_rxiki")
+_camera_to_affect = NodePath("..")
+metadata/_custom_type_script = "uid://o6n348j1aojk"
+
 [node name="Cube" type="MeshInstance3D" parent="." unique_id=787588218]
 transform = Transform3D(0.7792903, -0.5867728, -0.22000982, 0, 0.3510815, -0.9363449, 0.6266631, 0.72968453, 0.2735944, -0.023923598, 0.014314113, -2.1456141)
 mesh = SubResource("BoxMesh_awddr")
@@ -151,16 +186,39 @@ metadata/_custom_type_script = "uid://bgvwinns3ijlr"
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1481102222]
 transform = Transform3D(0.9516189, 0.09951878, -0.29071882, 0, 0.94610184, 0.3238693, 0.3072807, -0.30820015, 0.9003284, 0, 0, 0.8125659)
 
+[node name="Camera3D" type="Camera3D" parent="." unique_id=725514926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.082251, 0.9979429, -0.7397013)
+environment = SubResource("Environment_i8a10")
+
+[node name="Hub75D64x64" type="Node3D" parent="." unique_id=2030397881]
+transform = Transform3D(0.81804127, -0.15361704, 0.5542655, 0, 0.96367264, 0.267086, -0.57515943, -0.21848741, 0.7883241, -5.3360286, 0.84863997, -2.2293844)
+
+[node name="QuadHub75" type="MeshInstance3D" parent="Hub75D64x64" unique_id=1386017524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.046583652)
+material_override = SubResource("StandardMaterial3D_i8a10")
+mesh = SubResource("BoxMesh_afgi0")
+
+[node name="QuadHub75Display" type="MeshInstance3D" parent="Hub75D64x64" unique_id=708919293]
+mesh = SubResource("QuadMesh_k3se7")
+
+[node name="WledSetMeshInstanceTexture" type="Node" parent="Hub75D64x64/QuadHub75Display" unique_id=1463310967 node_paths=PackedStringArray("_mesh_instance_to_affect")]
+script = ExtResource("8_afgi0")
+_mesh_instance_to_affect = NodePath("..")
+metadata/_custom_type_script = "uid://bkd88spno8hyq"
+
 [connection signal="button_down" from="CanvasLayer/Button" to="WledSendUdpToDisplay" method="send_random_color_array_64x64"]
 [connection signal="button_down" from="CanvasLayer/Button2" to="WledEmitSubviewAsTexture" method="emit_texture_in_the_subview"]
 [connection signal="value_changed" from="CanvasLayer/HSlider" to="WledSendHttpBrightnessRequest" method="send_brightness_request"]
-[connection signal="color_changed" from="CanvasLayer/ColorPicker" to="WledSendUdpToDisplay" method="send_solid_color"]
+[connection signal="color_changed" from="CanvasLayer/ColorPicker" to="SubViewport/Camera3D/WledChangeCameraBackGroundColor" method="set_background_color"]
 [connection signal="on_tick" from="CanvasLayer/Panel FPS Control/Code/WledFrameRateTick" to="WledEmitSubviewAsTexture" method="emit_texture_in_the_subview"]
 [connection signal="value_changed" from="CanvasLayer/Panel FPS Control/HBoxContainer/HSlider2" to="CanvasLayer/Panel FPS Control/Code/WledFrameRateTick" method="set_frame_rate_with_float"]
 [connection signal="toggled" from="CanvasLayer/Panel FPS Control/HBoxContainer/CheckButton" to="CanvasLayer/Panel FPS Control/Code/WledFrameRateTick" method="set_frame_rate_tick_enabled"]
 [connection signal="on_byte_sent_to_target_as_string" from="WledSendUdpToDisplay" to="CanvasLayer/Label Sent" method="set_text"]
+[connection signal="on_byte_sent_to_target_total" from="WledSendUdpToDisplay" to="WledSendUdpToDisplay/WledSentByteInHumanFormat" method="push_in_totale_bytes"]
 [connection signal="on_byte_sent_to_target_total_as_string" from="WledSendUdpToDisplay" to="CanvasLayer/Label Total Sent" method="set_text"]
+[connection signal="on_new_value_received" from="WledSendUdpToDisplay/WledSentByteInHumanFormat" to="CanvasLayer/Label Total Sent Readable" method="set_text"]
 [connection signal="on_emitted_texture_from_subview" from="WledEmitSubviewAsTexture" to="WledSendUdpToDisplay" method="send_texture_to_1d_color_array"]
 [connection signal="on_emitted_texture_from_subview" from="WledEmitSubviewAsTexture" to="WledEmitSubviewAsTexture/WledTextureAsHub75Half" method="push_in_texture"]
 [connection signal="on_texture_received" from="WledEmitSubviewAsTexture/WledTextureAsHub75Half" to="CanvasLayer/TextureRect" method="set_texture"]
 [connection signal="on_texture_with_grid_updated" from="WledEmitSubviewAsTexture/WledTextureAsHub75Half" to="CanvasLayer/TextureRect2" method="set_texture"]
+[connection signal="on_texture_with_grid_updated" from="WledEmitSubviewAsTexture/WledTextureAsHub75Half" to="Hub75D64x64/QuadHub75Display/WledSetMeshInstanceTexture" method="set_texture"]

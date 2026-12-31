@@ -6,7 +6,6 @@ signal on_texture_with_grid_updated(texture: Texture2D)
 signal on_texture_received(texture: Texture2D)
 
 
-
 @export var _grid_color: Color = Color(0.0, 0.0, 0.0)
 
 var _texture_build: ImageTexture = null
@@ -48,5 +47,4 @@ func push_in_texture(texture: Texture2D) -> void:
 	else:
 		_texture_build.update(_image_build)
 
-	print("Texture with grid updated: ", _texture_build)
 	on_texture_with_grid_updated.emit(_texture_build)
