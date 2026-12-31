@@ -29,6 +29,7 @@ size = Vector3(1, 1, 0.09008789)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lb6hb"]
 shading_mode = 0
+texture_filter = 0
 
 [sub_resource type="QuadMesh" id="QuadMesh_k3se7"]
 material = SubResource("StandardMaterial3D_lb6hb")
@@ -137,10 +138,13 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 2
 
 [node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=523549933]
+texture_filter = 1
 offset_left = 482.0
 offset_top = 19.0
 offset_right = 915.0
 offset_bottom = 335.0
+expand_mode = 4
+stretch_mode = 5
 
 [node name="WledSendUdpToDisplay" type="Node" parent="." unique_id=1589334661]
 script = ExtResource("1_b1o1g")
