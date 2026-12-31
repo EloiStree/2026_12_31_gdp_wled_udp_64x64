@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://cipl5fvycyb4j"]
+
+[ext_resource type="Script" uid="uid://b0qvr8em8mqdp" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_frame_rate_tick.gd" id="1_0031p"]
+[ext_resource type="Script" uid="uid://58buf3obhrtb" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_send_udp_to_display.gd" id="1_b1o1g"]
+[ext_resource type="Script" uid="uid://t3j886dpoalm" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_emit_subview_as_texture.gd" id="2_ku5s5"]
+[ext_resource type="Script" uid="uid://bgvwinns3ijlr" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_quick_local_rotation.gd" id="3_awddr"]
+[ext_resource type="Script" uid="uid://nghwh4idm563" path="res://addons/2026_12_31_gdp_wled_udp_64x64/script/wled_send_http_brighness_request.gd" id="4_76cns"]
+
+[sub_resource type="Environment" id="Environment_ku5s5"]
+background_mode = 1
+background_color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_awddr"]
+size = Vector3(1, 1.081543, 1)
+
+[node name="WorkspaceWledSendUdpColor" type="Node3D" unique_id=1079833231]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=419294424]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=2032136577]
+anchors_preset = -1
+anchor_right = 0.19900002
+anchor_bottom = 0.34
+offset_right = -22.248016
+offset_bottom = -0.32000732
+text = "Random 64x64"
+
+[node name="Button2" type="Button" parent="CanvasLayer" unique_id=1730989533]
+anchors_preset = -1
+anchor_left = 0.19878472
+anchor_right = 0.40733334
+anchor_bottom = 0.34
+offset_right = -22.248016
+offset_bottom = -0.32000732
+text = "Send Subview"
+metadata/_edit_use_anchors_ = true
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer" unique_id=1629585960]
+anchors_preset = -1
+anchor_top = 0.56200004
+anchor_right = 0.513
+anchor_bottom = 0.74500006
+offset_top = -0.17602539
+offset_right = 0.023986816
+offset_bottom = 0.23995972
+
+[node name="ColorPicker" type="ColorPicker" parent="CanvasLayer" unique_id=1807880413]
+offset_left = 833.0
+offset_top = 28.0
+offset_right = 1131.0
+offset_bottom = 635.0
+
+[node name="Label Sent" type="Label" parent="CanvasLayer" unique_id=752333665]
+offset_left = 45.0
+offset_top = 517.0
+offset_right = 225.0
+offset_bottom = 595.0
+
+[node name="Label Total Sent" type="Label" parent="CanvasLayer" unique_id=1939902021]
+offset_left = 281.0
+offset_top = 528.0
+offset_right = 461.0
+offset_bottom = 606.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=972124026]
+anchors_preset = -1
+anchor_left = 0.031000001
+anchor_top = 0.694
+anchor_right = 0.23700002
+anchor_bottom = 0.96800005
+offset_left = 0.2879982
+offset_top = 0.28799438
+offset_right = -0.024017334
+offset_bottom = -0.2640381
+
+[node name="Panel FPS Control" type="Panel" parent="CanvasLayer" unique_id=1913327839]
+offset_top = 604.0
+offset_right = 796.0
+offset_bottom = 629.0
+
+[node name="Code" type="Node" parent="CanvasLayer/Panel FPS Control" unique_id=959844063]
+
+[node name="WledFrameRateTick" type="Node" parent="CanvasLayer/Panel FPS Control/Code" unique_id=1046988606]
+script = ExtResource("1_0031p")
+metadata/_custom_type_script = "uid://b0qvr8em8mqdp"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Panel FPS Control" unique_id=1902861512]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel FPS Control/HBoxContainer" unique_id=3838716]
+layout_mode = 2
+text = "FPS"
+
+[node name="HSlider2" type="HSlider" parent="CanvasLayer/Panel FPS Control/HBoxContainer" unique_id=1722165304]
+layout_mode = 2
+size_flags_horizontal = 19
+min_value = 1.0
+max_value = 60.0
+step = 0.01
+value = 1.0
+metadata/_edit_use_anchors_ = true
+
+[node name="CheckButton" type="CheckButton" parent="CanvasLayer/Panel FPS Control/HBoxContainer" unique_id=1761149871]
+layout_mode = 2
+
+[node name="WledSendUdpToDisplay" type="Node" parent="." unique_id=1589334661]
+script = ExtResource("1_b1o1g")
+metadata/_custom_type_script = "uid://58buf3obhrtb"
+
+[node name="WledSendHttpBrightnessRequest" type="Node" parent="." unique_id=730463010]
+script = ExtResource("4_76cns")
+
+[node name="WledEmitSubviewAsTexture" type="Node" parent="." unique_id=1599157296 node_paths=PackedStringArray("_linked_subview")]
+script = ExtResource("2_ku5s5")
+_linked_subview = NodePath("../SubViewport")
+metadata/_custom_type_script = "uid://t3j886dpoalm"
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1326876548]
+size = Vector2i(64, 64)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=757041440]
+environment = SubResource("Environment_ku5s5")
+
+[node name="Cube" type="MeshInstance3D" parent="." unique_id=787588218]
+transform = Transform3D(0.7792903, -0.5867728, -0.22000982, 0, 0.3510815, -0.9363449, 0.6266631, 0.72968453, 0.2735944, -0.023923598, 0.014314113, -2.1456141)
+mesh = SubResource("BoxMesh_awddr")
+
+[node name="WledQuickLocalRotation" type="Node" parent="Cube" unique_id=1928783637 node_paths=PackedStringArray("_node_to_rotate")]
+script = ExtResource("3_awddr")
+_rotation_speed_in_degree = 360.0
+_node_to_rotate = NodePath("..")
+metadata/_custom_type_script = "uid://bgvwinns3ijlr"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1481102222]
+transform = Transform3D(0.9516189, 0.09951878, -0.29071882, 0, 0.94610184, 0.3238693, 0.3072807, -0.30820015, 0.9003284, 0, 0, 0.8125659)
+
+[connection signal="button_down" from="CanvasLayer/Button" to="WledSendUdpToDisplay" method="send_random_color_array_64x64"]
+[connection signal="button_down" from="CanvasLayer/Button2" to="WledEmitSubviewAsTexture" method="emit_texture_in_the_subview"]
+[connection signal="value_changed" from="CanvasLayer/HSlider" to="WledSendHttpBrightnessRequest" method="send_brightness_request"]
+[connection signal="color_changed" from="CanvasLayer/ColorPicker" to="WledSendUdpToDisplay" method="send_solid_color"]
+[connection signal="on_tick" from="CanvasLayer/Panel FPS Control/Code/WledFrameRateTick" to="WledEmitSubviewAsTexture" method="emit_texture_in_the_subview"]
+[connection signal="value_changed" from="CanvasLayer/Panel FPS Control/HBoxContainer/HSlider2" to="CanvasLayer/Panel FPS Control/Code/WledFrameRateTick" method="set_frame_rate_with_float"]
+[connection signal="toggled" from="CanvasLayer/Panel FPS Control/HBoxContainer/CheckButton" to="CanvasLayer/Panel FPS Control/Code/WledFrameRateTick" method="set_frame_rate_tick_enabled"]
+[connection signal="on_byte_sent_to_target_as_string" from="WledSendUdpToDisplay" to="CanvasLayer/Label Sent" method="set_text"]
+[connection signal="on_byte_sent_to_target_total_as_string" from="WledSendUdpToDisplay" to="CanvasLayer/Label Total Sent" method="set_text"]
+[connection signal="on_emitted_texture_from_subview" from="WledEmitSubviewAsTexture" to="WledSendUdpToDisplay" method="send_texture_to_1d_color_array"]
+[connection signal="on_emitted_texture_from_subview" from="WledEmitSubviewAsTexture" to="CanvasLayer/TextureRect" method="set_texture"]
