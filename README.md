@@ -1,3 +1,15 @@
+
+
+**Add to your git project:**
+```
+git submodule add https://github.com/EloiStree/2026_12_31_gdp_wled_udp_64x64.git addons/2026_12_31_gdp_wled_udp_64x64
+```
+
+**Add to your project:**
+```
+git clone https://github.com/EloiStree/2026_12_31_gdp_wled_udp_64x64.git addons/2026_12_31_gdp_wled_udp_64x64
+```
+
 # 2026_12_31_gdp_wled_udp_64x64
 
 > Godot tool to send UDP data to a Matrix Hub 75 (64×64).
